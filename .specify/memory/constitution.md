@@ -1,55 +1,71 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+SYNC IMPACT REPORT:
+Version change: 1.0.0 → 1.1.0
+Modified principles: Added specific principles for Todo CLI App
+Added sections: Technology constraints, Quality standards, Development workflow
+Removed sections: None
+Templates requiring updates:
+  - .specify/templates/plan-template.md ✅ updated
+  - .specify/templates/spec-template.md ✅ updated
+  - .specify/templates/tasks-template.md ✅ updated
+  - .specify/templates/commands/*.md ⚠ pending review
+Follow-up TODOs: None
+-->
+# Todo CLI App Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Clean Architecture (NON-NEGOTIABLE)
+Every component must follow clean architecture principles with clear separation of concerns: entities (Task class), services (business logic), and CLI interface. No tight coupling between layers; each layer should be independently testable and replaceable.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Technology Constraints (NON-NEGOTIABLE)
+Use Python 3.13 or higher with standard library only; no external dependencies. Store tasks in-memory using Python data structures (lists/dicts) only; no file persistence, databases, or external storage. This ensures simplicity and portability.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Development Rules (NON-NEGOTIABLE)
+Follow spec-driven development: Specs → Plan → Tasks → Implementation. All code must be AI-generated with no manual edits. Implement comprehensive error handling for invalid inputs (e.g., non-existent task IDs). Prioritize readability, modularity, and testability.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Quality Standards (NON-NEGOTIABLE)
+Code must be PEP 8 compliant with proper documentation. Handle all edge cases including empty task lists and invalid commands. Application must run in terminal with intuitive menu-driven interface. Include unit tests for all core functions.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Scope Constraints (NON-NEGOTIABLE)
+Focus exclusively on CLI functionality; no GUI, web interface, or persistent storage implementations. The application is console-based only with in-memory task management. This ensures focused development on core functionality.
 
-### [PRINCIPLE_6_NAME]
+### VI. Test-First Development (NON-NEGOTIABLE)
+All features must have unit tests before implementation. TDD approach required: Tests written → Test approval → Tests fail → Then implement. Red-Green-Refactor cycle strictly enforced for all code changes.
 
+## Additional Constraints
 
-[PRINCIPLE__DESCRIPTION]
+Technology Stack Requirements:
+- Python 3.13 or higher
+- Standard library only (no external packages)
+- In-memory data structures only
+- Console/terminal interface only
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Testing Requirements:
+- Unit tests for all business logic functions
+- Error handling verification for invalid inputs
+- CLI interface functionality tests
+- Edge case validation (empty lists, invalid IDs)
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+## Development Workflow
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+Spec-Driven Process:
+1. Create feature specifications before implementation
+2. Develop architectural plans based on specs
+3. Generate testable tasks from plans
+4. Implement following the task list
+5. All changes must reference code precisely with line numbers
+6. Maintain smallest viable diffs; no unrelated code modifications
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Code Review Standards:
+- All PRs must verify compliance with constitution
+- Code must follow clean architecture principles
+- Error handling must be validated
+- PEP 8 compliance required
+- Test coverage verification mandatory
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes all other development practices. All development activities must comply with these principles. Amendments require explicit documentation and approval process. All pull requests and code reviews must verify constitution compliance. Code complexity must be justified with clear rationale. Breaking changes require proper migration planning.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.1.0 | **Ratified**: 2026-01-03 | **Last Amended**: 2026-01-03
